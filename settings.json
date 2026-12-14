@@ -1,1 +1,9 @@
-
+{
+  "host": "LaptasmpS2.aternos.me",
+  "port": 34931,
+  "username": "AFK_Bot",
+  "version": false,
+  "auth": "offline",
+  "reconnectDelayMs": 15000,
+  "httpPort": 3000
+}

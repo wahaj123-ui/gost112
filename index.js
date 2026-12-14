@@ -1,14 +1,27 @@
 const mineflayer = require('mineflayer');
 const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+let fileSettings = {};
+const settingsPath = path.join(__dirname, 'settings.json');
+if (fs.existsSync(settingsPath)) {
+  try {
+    fileSettings = JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
+  } catch (err) {
+    console.error('[CONFIG] Failed to parse settings.json:', err.message);
+    process.exit(1);
+  }
+}
 
 const CONFIG = {
-  host: process.env.MC_HOST || 'your-server.aternos.me',
-  port: parseInt(process.env.MC_PORT || '25565', 10),
-  username: process.env.MC_USERNAME || 'AFK_Bot',
-  version: process.env.MC_VERSION || false, // e.g., '1.21.1' or false for auto
-  auth: process.env.MC_AUTH || 'offline',   // 'offline' or 'microsoft'
-  reconnectDelayMs: 15000,
-  httpPort: parseInt(process.env.PORT || '3000', 10)
+  host: process.env.MC_HOST || fileSettings.host || 'LaptasmpS2.aternos.me',
+  port: parseInt(process.env.MC_PORT || fileSettings.port || '34931', 10),
+  username: process.env.MC_USERNAME || fileSettings.username || 'AFK_Bot',
+  version: process.env.MC_VERSION || fileSettings.version || false,
+  auth: process.env.MC_AUTH || fileSettings.auth || 'offline',
+  reconnectDelayMs: parseInt(fileSettings.reconnectDelayMs || '15000', 10),
+  httpPort: parseInt(process.env.PORT || fileSettings.httpPort || '3000', 10)
 };
 
 http.createServer((req, res) => {
